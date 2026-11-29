@@ -39,3 +39,23 @@ Docs: https://docs.expo.dev/eas/index.md
 - If `ios/` and `android/` directories do not exist, they are generated (Continuous Native Generation). Never create or edit them by hand — configure native behavior in `app.json` and config plugins.
 - Expo Go only includes its bundled native modules. After adding a library with native code, the app needs a development build: `npx expo run:ios|android` locally, or `eas build --profile development`.
 - Prefer recommended Expo modules over third-party libraries, and check your available skills before adding dependencies. Docs: https://docs.expo.dev/versions/latest/index.md
+
+## Project notes for the team
+
+Several people work on this app. Keep shared context here, in the repo, so everyone (and their
+assistants) starts from the same place.
+
+- **Work in progress: the guided check-in is a design, not a build.** The mock-up, decisions and open
+  questions are in [docs/design/guided-check-in/](docs/design/guided-check-in/README.md). Don't change
+  app code for it until the team agrees the design. Update that folder's README when a decision is
+  made.
+- **Look and feel:** simple and quiet, not colourful. Use muted outlines rather than bright fills, and
+  show context once rather than on every screen. The soft-petal feelings wheel and its icons are the
+  team's own design; keep them as they are. Colours, spacing and fonts come from `src/theme`.
+- **Rollout:** Nepal first. The help screen lists Nepal's numbers (Police 100, Ambulance 102, 1166
+  suicide prevention).
+- **Guests:** check-ins, sketches and notes stay on the device until someone creates an account.
+  Likes, skips and feedback still upload.
+- **Releases:** for each tester release, bump `version` in `app.json` and `package.json` and add a
+  section to `CHANGELOG.md`, written for the people using the app (a test checks this). Every merge to
+  `main` publishes a new Android APK release and redeploys the website.
